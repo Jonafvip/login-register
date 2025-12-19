@@ -19,6 +19,12 @@ export const registerUser = async (req, res) => {
         .json({ message: "Este email ya existe, por favor intente con otro" });
     }
 
+    if (!email.endsWith("@gmail.com")) {
+      return res.status(400).json({
+        message: "Ingrese un correo Valido , ejemplo jonhdoe@gmail.com",
+      });
+    }
+
     if (password.length < 6) {
       return res
         .status(400)
