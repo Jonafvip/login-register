@@ -12,8 +12,9 @@ const initialState = {
   email: "",
   password: "",
 };
-export const RegisterUser = ({ isLoading, setIsLoading }) => {
+export const RegisterUser = () => {
   const [dataValue, setdataValue] = useState(initialState);
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleOnchange = (e) => {
     const { name, value } = e.target;

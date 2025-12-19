@@ -4,10 +4,55 @@ import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import { Link } from "react-router-dom";
+import axios from "axios";
+import { useState } from "react";
 
+const initialState = {
+  username: "",
+  email: "",
+  password: "",
+};
 export const LoginUser = () => {
+  const [dataLogin, setDataLogin] = useState(initialState);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setDataLogin((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    try {
+      e.preventDefault();
+      setIsLoading(true);
+
+      const response = await axios.post(
+        "http://localhost:8000/api/loginUser",
+        dataLogin
+      );
+      console.log("Respuesta del servido", response.data);
+      setDataLogin(initialState);
+    } catch (error) {
+      setIsLoading(false);
+      if (
+        error.response &&
+        error.response.data &&
+        error.response.data.message
+      ) {
+        console.log(error.response.data.message);
+      } else {
+        console.log("Error al iniciar Sesion");
+      }
+    }
+  };
+
   return (
     <div className="container1">
+      {isLoading && <h1 style={{ zIndex: "1000" }}>Iniciando Sesion...</h1>}
       <h1>Login</h1>
       <Box
         component="form"
@@ -15,23 +60,30 @@ export const LoginUser = () => {
         noValidate
         autoComplete="off"
         className="form1"
+        onSubmit={handleSubmit}
       >
         <TextField
-          id="outlined-basic"
+          id="input-email"
           label="email"
           variant="outlined"
           type="email"
           className="input-box1"
+          onChange={handleChange}
+          value={dataLogin.email}
+          name="email"
         />
         <TextField
-          id="outlined-basic"
+          id="input-password"
           label="password"
           variant="outlined"
           type="password"
           className="input-box1"
+          onChange={handleChange}
+          value={dataLogin.password}
+          name="password"
         />
         <Stack direction="row" spacing={2}>
-          <Button variant="contained" className="buttom-space1">
+          <Button variant="contained" className="buttom-space1" type="submit">
             Login
           </Button>
         </Stack>
