@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import route from "./routes/userRoutes.js";
 
 dotenv.config();
 
@@ -11,6 +12,8 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 7000;
 const MONGO_URL = process.env.MONGO_URL;
+
+app.use("/api", route);
 
 const Connect_Db = async () => {
   try {
