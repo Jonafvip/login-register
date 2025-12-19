@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
+import { Link } from "react-router-dom";
 
 export const RegisterUser = () => {
   return (
@@ -42,7 +43,9 @@ export const RegisterUser = () => {
             Register
           </Button>
         </Stack>
-        <Button>Volver</Button>
+        <Link to="/">
+          <Button>Volver</Button>
+        </Link>
       </form>
     </div>
   );
