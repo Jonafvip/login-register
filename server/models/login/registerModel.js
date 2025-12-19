@@ -11,6 +11,10 @@ const register_loginSchema = mongoose.Schema({
     required: true,
     unique: true,
     lowercase: true,
+    match: [
+      /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+      "Por favor, ingresa un correo válido",
+    ],
   },
   password: {
     type: String,

@@ -8,7 +8,9 @@ export const registerUser = async (req, res) => {
     const userExist = await User.findOne({ email });
 
     if (!username || !email || !password) {
-      return res.status(404).json("Por favor complete todos los campos");
+      return res
+        .status(404)
+        .json({ message: "Por favor complete todos los campos" });
     }
 
     if (userExist) {
@@ -35,6 +37,9 @@ export const registerUser = async (req, res) => {
     await newUsuario.save();
     res.status(201).json({ message: "Usuario creado con Exito" });
   } catch (error) {
+    if (error.name === "validationError") {
+      console.log(err.errors.email.message);
+    }
     console.log("Algo salio mal", error.message);
     res
       .status(500)
