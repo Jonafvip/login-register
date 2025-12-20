@@ -14,6 +14,9 @@ const initialState = {
   email: "",
   password: "",
 };
+
+const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+
 export const RegisterUser = () => {
   const [dataValue, setdataValue] = useState(initialState);
   const [isLoading, setIsLoading] = useState(false);
@@ -40,13 +43,12 @@ export const RegisterUser = () => {
       setdataValue(initialState);
 
       setShowSuccess(true);
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1500);
 
-      setTimeout(() => {
-        setShowSuccess(false);
-      }, 3500);
+      await wait(1500);
+      setIsLoading(false);
+
+      await wait(2500);
+      setShowSuccess(false);
     } catch (error) {
       setIsLoading(false);
 

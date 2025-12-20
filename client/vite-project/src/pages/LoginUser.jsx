@@ -13,6 +13,9 @@ const initialState = {
   email: "",
   password: "",
 };
+
+const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+
 export const LoginUser = () => {
   const [dataLogin, setDataLogin] = useState(initialState);
   const [isLoading, setIsLoading] = useState(false);
@@ -38,9 +41,8 @@ export const LoginUser = () => {
       console.log("Respuesta del servido", response.data);
       setDataLogin(initialState);
 
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1500);
+      await wait(1500);
+      setIsLoading(false);
     } catch (error) {
       setIsLoading(false);
       if (
