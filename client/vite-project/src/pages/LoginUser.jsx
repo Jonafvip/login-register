@@ -6,6 +6,7 @@ import Stack from "@mui/material/Stack";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { useState } from "react";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const initialState = {
   username: "",
@@ -36,6 +37,10 @@ export const LoginUser = () => {
       );
       console.log("Respuesta del servido", response.data);
       setDataLogin(initialState);
+
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 1500);
     } catch (error) {
       setIsLoading(false);
       if (
@@ -52,7 +57,21 @@ export const LoginUser = () => {
 
   return (
     <div className="container1">
-      {isLoading && <h1 style={{ zIndex: "1000" }}>Iniciando Sesion...</h1>}
+      {isLoading && (
+        <div className="loading-overlay1">
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <CircularProgress />
+            <div className="loading-text1">Iniciando sesion...</div>
+          </Box>
+        </div>
+      )}
       <h1>Login</h1>
       <Box
         component="form"
