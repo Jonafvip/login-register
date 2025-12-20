@@ -5,7 +5,9 @@ import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { Alerts } from "../components/Alerts";
 import axios from "axios";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const initialState = {
   username: "",
@@ -14,7 +16,8 @@ const initialState = {
 };
 export const RegisterUser = () => {
   const [dataValue, setdataValue] = useState(initialState);
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const handleOnchange = (e) => {
     const { name, value } = e.target;
@@ -35,6 +38,15 @@ export const RegisterUser = () => {
       );
       console.log("Respuesta del servido", response.data);
       setdataValue(initialState);
+
+      setShowSuccess(true);
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 1500);
+
+      setTimeout(() => {
+        setShowSuccess(false);
+      }, 3500);
     } catch (error) {
       setIsLoading(false);
 
@@ -49,12 +61,26 @@ export const RegisterUser = () => {
   };
 
   return (
-    <div className="container">
-      {isLoading && <h1>Registrando...</h1>}
+    <div className="container" style={{ position: "relative" }}>
+      {isLoading && (
+        <div className="loading-overlay">
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <CircularProgress />
+            <div className="loading-text">Registrando...</div>
+          </Box>
+        </div>
+      )}
       <h1>Register</h1>
       <Box
         component="form"
-        sx={{ "& > :not(style)": { m: 1, width: "25ch" } }}
+        sx={{ "& > :not(style)": { m: 1, width: "39ch" } }}
         noValidate
         autoComplete="off"
         className="form"
@@ -90,11 +116,14 @@ export const RegisterUser = () => {
           value={dataValue.password}
           name="password"
         />
-        <Stack direction="row" spacing={2}>
-          <Button variant="contained" className="buttom-space" type="submit">
-            Register
-          </Button>
-        </Stack>
+        <div>
+          {showSuccess && <Alerts />}
+          <Stack direction="row" spacing={2}>
+            <Button variant="contained" className="buttom-space2" type="submit">
+              Register
+            </Button>
+          </Stack>
+        </div>
       </Box>
       <Link to="/">
         <Button>Volver</Button>

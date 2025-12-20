@@ -56,7 +56,7 @@ export const LoginUser = () => {
       <h1>Login</h1>
       <Box
         component="form"
-        sx={{ "& > :not(style)": { m: 1, width: "25ch" } }}
+        sx={{ "& > :not(style)": { m: 1, width: "39ch" } }}
         noValidate
         autoComplete="off"
         className="form1"
