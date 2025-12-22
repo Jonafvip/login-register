@@ -126,7 +126,11 @@ export const RegisterUser = () => {
           name="password"
         />
         <div>
-          {errorRegister && <Alert severity="error">{errorRegister}</Alert>}
+          {errorRegister && (
+            <Alert severity="error" className="error-alert-enter">
+              {errorRegister}
+            </Alert>
+          )}
           {showSuccess && <Alerts />}
           <Stack direction="row" spacing={2}>
             <Button variant="contained" className="buttom-space2" type="submit">
@@ -136,7 +140,7 @@ export const RegisterUser = () => {
         </div>
       </Box>
       <Link to="/">
-        <Button>Volver</Button>
+        <Button className="back-button">Volver</Button>
       </Link>
     </div>
   );

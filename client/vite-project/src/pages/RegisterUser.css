@@ -10,6 +10,19 @@
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInScale 0.5s ease-out;
+}
+
+.container:hover {
+  transform: translateY(-2px);
+  box-shadow: 2px 4px 20px 4px #0000004d;
+}
+
+.container h1 {
+  animation: slideDown 0.5s ease-out;
 }
 
 .form {
@@ -20,13 +33,51 @@
   gap: 1.5rem;
   box-sizing: border-box;
 }
+
 .form .input-box {
   width: 350px !important;
+  transition: all 0.3s ease;
+}
+
+.form .input-box:nth-child(1) {
+  animation: slideInRight 0.4s ease-out 0.1s both;
+}
+
+.form .input-box:nth-child(2) {
+  animation: slideInRight 0.4s ease-out 0.2s both;
+}
+
+.form .input-box:nth-child(3) {
+  animation: slideInRight 0.4s ease-out 0.3s both;
+}
+
+.form .input-box:focus-within {
+  transform: translateY(-2px);
 }
 
 .buttom-space2 {
   width: 400px;
   padding: 8px !important;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.buttom-space2:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.4);
+}
+
+.buttom-space2:active {
+  transform: translateY(0px);
+}
+
+.back-button {
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  transform: scale(1.05);
 }
 
 .loading-overlay {
@@ -35,19 +86,254 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border-radius: 10px;
-  z-index: 10;
-  animation: fadeIn 0.3s ease;
+  border-radius: 20px;
+  z-index: 100;
+  animation: fadeIn 0.4s ease;
 }
 
 .loading-text {
   color: #0d6efd;
   font-weight: 600;
   letter-spacing: 1px;
+  margin-top: 16px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.success-alert-enter {
+  animation: slideInBounce 0.6s ease-out;
+}
+
+.error-alert-enter {
+  animation: slideInShake 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+  70% {
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInShake {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+  70% {
+    transform: translateX(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+
+
+@media (max-width: 1024px) {
+  .container {
+    width: 50%;
+    margin-top: 60px;
+  }
+
+  .form .input-box {
+    width: 300px !important;
+  }
+
+  .buttom-space2 {
+    width: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 70%;
+    padding: 30px 20px;
+    margin-top: 40px;
+  }
+
+  .container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .form {
+    gap: 1.2rem;
+  }
+
+  .form .input-box {
+    width: 280px !important;
+  }
+
+  .buttom-space2 {
+    width: 320px;
+    padding: 10px !important;
+  }
+
+  .back-button {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    min-width: 300px;
+    padding: 25px 15px 30px;
+    margin-top: 20px;
+    box-shadow: 1px 1px 8px 1px #0000003f;
+  }
+
+  .container:hover {
+    transform: none;
+    box-shadow: 1px 1px 8px 1px #0000003f;
+  }
+
+  .container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .form {
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .form .input-box {
+    width: 100% !important;
+    max-width: 280px;
+  }
+
+  .buttom-space2 {
+    width: 100%;
+    max-width: 280px;
+    padding: 10px !important;
+    font-size: 0.95rem;
+  }
+
+  .buttom-space2:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(13, 110, 253, 0.3);
+  }
+
+  .back-button {
+    font-size: 0.9rem;
+  }
+
+  .loading-text {
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Móviles muy pequeños (max 320px) */
+@media (max-width: 320px) {
+  .container {
+    width: 95%;
+    min-width: 280px;
+    padding: 20px 10px 25px;
+  }
+
+  .container h1 {
+    font-size: 1.3rem;
+  }
+
+  .form .input-box {
+    max-width: 250px;
+  }
+
+  .buttom-space2 {
+    max-width: 250px;
+  }
 }

@@ -1,3 +1,4 @@
+import "./Header.css";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -29,16 +30,21 @@ export const Header = ({ handleLogout, email, showWelcome }) => {
           {!email ? (
             <>
               <Link to="/loginUser" style={{ color: "#fff" }}>
-                <Button color="inherit">Login</Button>
+                <Button color="inherit" className="header-button">
+                  Login
+                </Button>
               </Link>
               <Link to="/registerUser" style={{ color: "#fff" }}>
-                <Button color="inherit">Register</Button>
+                <Button color="inherit" className="header-button">
+                  Register
+                </Button>
               </Link>
             </>
           ) : (
             <Stack spacing={2} direction="row">
               <Button
                 variant="contained"
+                className="logout-button"
                 style={{ backgroundColor: "#e32c6cff", color: "#fff" }}
                 onClick={handleLogout}
               >
@@ -54,6 +60,7 @@ export const Header = ({ handleLogout, email, showWelcome }) => {
             <Alert
               variant="filled"
               severity="success"
+              className="welcome-alert-enter"
               style={{ margin: "0", borderRadius: "0" }}
             >
               Bienvenido!!

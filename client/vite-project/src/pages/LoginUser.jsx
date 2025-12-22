@@ -111,7 +111,11 @@ export const LoginUser = () => {
           name="password"
         />
         <div style={{ margin: "0" }}>
-          {errorLogin && <Alert severity="error">{errorLogin}</Alert>}
+          {errorLogin && (
+            <Alert severity="error" className="error-alert-enter">
+              {errorLogin}
+            </Alert>
+          )}
           <Stack direction="row" spacing={2}>
             <Button variant="contained" className="buttom-space1" type="submit">
               Login
@@ -120,7 +124,9 @@ export const LoginUser = () => {
         </div>
       </Box>
       <Link to="/">
-        <Button style={{ marginTop: "10px" }}>Volver</Button>
+        <Button className="back-button" style={{ marginTop: "10px" }}>
+          Volver
+        </Button>
       </Link>
     </div>
   );
