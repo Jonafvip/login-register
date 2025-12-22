@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Alerts } from "../components/Alerts";
 import axios from "axios";
@@ -23,7 +23,7 @@ export const RegisterUser = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [errorRegister, setErrorRegister] = useState(false);
-
+  const navigate = useNavigate();
   const handleOnchange = (e) => {
     const { name, value } = e.target;
     setErrorRegister("");
@@ -37,24 +37,26 @@ export const RegisterUser = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
+    setErrorRegister(false);
     try {
       const response = await axios.post(
         "http://localhost:8000/api/registerUser",
         dataValue
       );
       console.log("Respuesta del servido", response.data);
-      setdataValue(initialState);
 
-      setShowSuccess(true);
+      localStorage.setItem("email", dataValue.email);
+
+      setdataValue(initialState);
 
       await wait(1500);
       setIsLoading(false);
 
-      await wait(2500);
-      setShowSuccess(false);
+      await wait(2000);
+      setShowSuccess(true);
+      navigate("/loginUser");
     } catch (error) {
       setIsLoading(false);
-
       if (
         error.response &&
         error.response.data &&

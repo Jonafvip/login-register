@@ -42,12 +42,13 @@ export const LoginUser = () => {
         dataLogin
       );
       console.log("Respuesta del servido", response.data);
+      localStorage.setItem("email", response.data.user.email);
       setDataLogin(initialState);
 
-      await wait(1400);
+      await wait(1500);
       setIsLoading(false);
 
-      await wait(1500);
+      await wait(1000);
       navigate("/");
     } catch (error) {
       setIsLoading(false);
@@ -109,8 +110,8 @@ export const LoginUser = () => {
           value={dataLogin.password}
           name="password"
         />
-        <div style={{margin:"0"}}>
-        {errorLogin && <Alert severity="error">{errorLogin}</Alert>}
+        <div style={{ margin: "0" }}>
+          {errorLogin && <Alert severity="error">{errorLogin}</Alert>}
           <Stack direction="row" spacing={2}>
             <Button variant="contained" className="buttom-space1" type="submit">
               Login

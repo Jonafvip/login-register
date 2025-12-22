@@ -6,8 +6,10 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import MenuIcon from "@mui/icons-material/Menu";
 import { Link } from "react-router-dom";
+import Stack from "@mui/material/Stack";
+import Alert from "@mui/material/Alert";
 
-export const Header = () => {
+export const Header = ({ handleLogout, email, showWelcome }) => {
   return (
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
@@ -24,14 +26,41 @@ export const Header = () => {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Login Page
           </Typography>
-          <Link to="/loginUser" style={{color:"#fff"}}>
-            <Button color="inherit">Login</Button>
-          </Link>
-          <Link to="/registerUser" style={{ color: "#fff" }}>
-            <Button color="inherit">Register</Button>
-          </Link>
+          {!email ? (
+            <>
+              <Link to="/loginUser" style={{ color: "#fff" }}>
+                <Button color="inherit">Login</Button>
+              </Link>
+              <Link to="/registerUser" style={{ color: "#fff" }}>
+                <Button color="inherit">Register</Button>
+              </Link>
+            </>
+          ) : (
+            <Stack spacing={2} direction="row">
+              <Button
+                variant="contained"
+                style={{ backgroundColor: "#e32c6cff", color: "#fff" }}
+                onClick={handleLogout}
+              >
+                logout
+              </Button>
+            </Stack>
+          )}
         </Toolbar>
       </AppBar>
+      {showWelcome && (
+        <>
+          <Stack sx={{ width: "100%" }} spacing={2}>
+            <Alert
+              variant="filled"
+              severity="success"
+              style={{ margin: "0", borderRadius: "0" }}
+            >
+              Bienvenido!!
+            </Alert>
+          </Stack>
+        </>
+      )}
     </Box>
   );
 };
