@@ -7,9 +7,10 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { useState } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
+import { useNavigate } from "react-router-dom";
+import Alert from "@mui/material/Alert";
 
 const initialState = {
-  username: "",
   email: "",
   password: "",
 };
@@ -19,9 +20,12 @@ const wait = (ms) => new Promise((res) => setTimeout(res, ms));
 export const LoginUser = () => {
   const [dataLogin, setDataLogin] = useState(initialState);
   const [isLoading, setIsLoading] = useState(false);
+  const [errorLogin, setErrorLogin] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setErrorLogin("");
 
     setDataLogin((prev) => ({
       ...prev,
@@ -30,10 +34,9 @@ export const LoginUser = () => {
   };
 
   const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
     try {
-      e.preventDefault();
-      setIsLoading(true);
-
       const response = await axios.post(
         "http://localhost:8000/api/loginUser",
         dataLogin
@@ -41,8 +44,11 @@ export const LoginUser = () => {
       console.log("Respuesta del servido", response.data);
       setDataLogin(initialState);
 
-      await wait(1500);
+      await wait(1400);
       setIsLoading(false);
+
+      await wait(1500);
+      navigate("/");
     } catch (error) {
       setIsLoading(false);
       if (
@@ -50,9 +56,9 @@ export const LoginUser = () => {
         error.response.data &&
         error.response.data.message
       ) {
-        console.log(error.response.data.message);
+        setErrorLogin(error.response.data.message);
       } else {
-        console.log("Error al iniciar Sesion");
+        setErrorLogin("Error al iniciar Sesion");
       }
     }
   };
@@ -103,11 +109,14 @@ export const LoginUser = () => {
           value={dataLogin.password}
           name="password"
         />
-        <Stack direction="row" spacing={2}>
-          <Button variant="contained" className="buttom-space1" type="submit">
-            Login
-          </Button>
-        </Stack>
+        <div style={{margin:"0"}}>
+        {errorLogin && <Alert severity="error">{errorLogin}</Alert>}
+          <Stack direction="row" spacing={2}>
+            <Button variant="contained" className="buttom-space1" type="submit">
+              Login
+            </Button>
+          </Stack>
+        </div>
       </Box>
       <Link to="/">
         <Button style={{ marginTop: "10px" }}>Volver</Button>

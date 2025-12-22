@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Alerts } from "../components/Alerts";
 import axios from "axios";
 import CircularProgress from "@mui/material/CircularProgress";
+import Alert from "@mui/material/Alert";
 
 const initialState = {
   username: "",
@@ -21,9 +22,11 @@ export const RegisterUser = () => {
   const [dataValue, setdataValue] = useState(initialState);
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [errorRegister, setErrorRegister] = useState(false);
 
   const handleOnchange = (e) => {
     const { name, value } = e.target;
+    setErrorRegister("");
 
     setdataValue((prev) => ({
       ...prev,
@@ -57,7 +60,9 @@ export const RegisterUser = () => {
         error.response.data &&
         error.response.data.message
       ) {
-        console.log(error.response.data.message);
+        setErrorRegister(error.response.data.message);
+      } else {
+        setErrorRegister("Error al registrar usuario");
       }
     }
   };
@@ -119,6 +124,7 @@ export const RegisterUser = () => {
           name="password"
         />
         <div>
+          {errorRegister && <Alert severity="error">{errorRegister}</Alert>}
           {showSuccess && <Alerts />}
           <Stack direction="row" spacing={2}>
             <Button variant="contained" className="buttom-space2" type="submit">
