@@ -200,16 +200,6 @@ El proyecto incluye animaciones CSS personalizadas:
 - **slideDownFade**: Banner de bienvenida
 - **pulse**: Indicador de carga
 
-## 📱 Responsive Breakpoints
-
-| Breakpoint   | Ancho          | Uso            |
-| ------------ | -------------- | -------------- |
-| Desktop      | > 1024px       | Contenedor 30% |
-| Tablet       | 768px - 1024px | Contenedor 50% |
-| Tablet Small | 481px - 768px  | Contenedor 70% |
-| Mobile       | 320px - 480px  | Contenedor 90% |
-| Mobile Small | < 320px        | Contenedor 95% |
-
 ## 🔧 Scripts Disponibles
 
 ### Frontend
@@ -286,30 +276,9 @@ PORT=puerto
 }
 ```
 
-## 🐛 Troubleshooting
-
-### Error: Cannot connect to MongoDB
-
-```bash
-# Verifica que MongoDB esté corriendo
-sudo systemctl status mongod  # Linux
-brew services list  # macOS
-```
-
-### Error: Port already in use
-
-```bash
-# Cambiar puerto en .env (backend) o vite.config.js (frontend)
-```
-
-### Animaciones no funcionan
-
-```bash
-# Verifica que los archivos CSS estén importados
-# Revisa la consola del navegador
-```
-
 ## 👨‍💻 Autor
 
 notJona
 ⭐ **¡Si te gustó este proyecto, dale una estrella!**
+
+https://github.com/user-attachments/assets/57df509a-9f4d-4e50-ae47-183fbb5cd4e8
