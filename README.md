@@ -277,8 +277,8 @@ PORT=puerto
 ```
 
 ## 👨‍💻 Autor
+# notJona
 
-notJona
 ⭐ **¡Si te gustó este proyecto, dale una estrella!**
 
-https://github.com/user-attachments/assets/57df509a-9f4d-4e50-ae47-183fbb5cd4e8
+https://github.com/user-attachments/assets/468e1ec6-337c-48d0-b343-7000fe67fe2f
